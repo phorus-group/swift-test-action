@@ -25,7 +25,7 @@ fi
 for package in "${packages[@]}"; do
   name="$(printf '%s' "$package" | tr '/.' '--')"
   result=passed
-  if swift test --package-path "$package" --enable-code-coverage --xunit-output "$output/$name.xml"; then
+  if swift test --package-path "$package" --enable-code-coverage --parallel --xunit-output "$output/$name.xml"; then
     coverage="$(swift test --package-path "$package" --show-codecov-path)"
     cp "$coverage" "$output/$name-coverage.json"
   else

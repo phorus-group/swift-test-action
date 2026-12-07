@@ -3,7 +3,7 @@ import XCTest
 
 final class FixtureTests: XCTestCase {
     func testAdds() {
-        XCTAssertEqual(add(1, 2), 3)
+        XCTAssertEqual(Fixture.add(1, 2), 3)
     }
 
     func testFailsWhenAsked() {

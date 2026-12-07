@@ -18,7 +18,7 @@ reports them.
 
 ## What this action does
 
-- Runs `swift test --enable-code-coverage` for each package of `packages`, with the JUnit result in
+- Runs `swift test --enable-code-coverage --parallel` for each package of `packages`, with the JUnit result in
   `<package>.xml` and the coverage in `<package>-coverage.json`.
 - With `xcode-project`, runs `xcodebuild test` with the scheme of `xcode-scheme` and coverage on.
 - Writes one row per package to the step summary, and the JUnit results through
