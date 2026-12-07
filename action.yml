@@ -1,0 +1,51 @@
+name: Swift Test Action
+description: A GitHub Action to run the tests of Swift packages or an Xcode project on a macOS runner and report them
+
+inputs:
+  working-directory:
+    description: "Directory the package paths are relative to"
+    required: false
+    default: "."
+  packages:
+    description: "Space-separated package paths to test with swift test"
+    required: false
+    default: "."
+  xcode-project:
+    description: "Xcode project to test with xcodebuild test in place of swift test"
+    required: false
+    default: ""
+  xcode-scheme:
+    description: "Scheme of xcode-project"
+    required: false
+    default: ""
+  codecov-token:
+    description: "Token for Codecov. Empty skips the upload"
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: "Run the tests"
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        PACKAGES: ${{ inputs.packages }}
+        XCODE_PROJECT: ${{ inputs.xcode-project }}
+        XCODE_SCHEME: ${{ inputs.xcode-scheme }}
+        OUTPUT_DIR: ${{ runner.temp }}/swift-test
+        SUMMARY: ${{ github.step_summary }}
+      run: '"$GITHUB_ACTION_PATH/scripts/test.sh"'
+
+    - name: "Write the JUnit results to the summary"
+      if: ${{ !cancelled() && inputs.xcode-project == '' }}
+      uses: test-summary/action@v2
+      with:
+        paths: ${{ runner.temp }}/swift-test/*.xml
+
+    - name: "Send coverage to Codecov"
+      if: ${{ !cancelled() && inputs.codecov-token != '' && inputs.xcode-project == '' }}
+      uses: codecov/codecov-action@v5
+      with:
+        token: ${{ inputs.codecov-token }}
+        directory: ${{ runner.temp }}/swift-test
