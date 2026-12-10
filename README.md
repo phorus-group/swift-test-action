@@ -34,7 +34,7 @@ reports them.
 - uses: phorus-group/swift-test-action@main
   with:
     working-directory: app
-    packages: . CompatCheck
+    packages: . Tools
     codecov-token: ${{ secrets.CODECOV_TOKEN }}
 ```
 
