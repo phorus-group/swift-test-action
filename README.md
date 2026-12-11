@@ -9,24 +9,11 @@ reports them.
 
 ## Table of contents
 
-- [What this action does](#what-this-action-does)
 - [Usage](#usage)
 - [Inputs](#inputs)
 - [Building and contributing](#building-and-contributing)
 
 ---
-
-## What this action does
-
-- Runs `swift test --enable-code-coverage --parallel` for each package of `packages`, with the JUnit result in
-  `<package>.xml` and the coverage in `<package>-coverage.json`.
-- With `xcode-project`, runs `xcodebuild test` with the scheme of `xcode-scheme` and coverage on.
-- Writes one row per package to the step summary, and the JUnit results through
-  `test-summary/action@v2`.
-- Sends the coverage files to Codecov when `codecov-token` is set.
-- Fails when a package fails. The other packages still run.
-
-`swift test` needs the XCTest of full Xcode, which the hosted macOS runners have.
 
 ## Usage
 
@@ -50,8 +37,7 @@ reports them.
 
 ## Building and contributing
 
-`tests/run.sh` runs the test script on the fixture package in `tests/fixture`. Its green run needs
-full Xcode.
+Run the tests with `tests/run.sh`.
 
 ## Authors and acknowledgment
 
